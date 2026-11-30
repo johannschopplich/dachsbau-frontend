@@ -19,10 +19,7 @@
     text-decoration-line: none;
   }
 
-  &
-    :where(figure.outset, figure.emphasized):not(
-      :where(.not-prose, .not-prose *)
-    ) {
+  & :where(figure.outset, figure.emphasized):not(:where(.not-prose, .not-prose *)) {
     --at-apply: 'md:mx-[-2rem]';
   }
 

@@ -23,9 +23,7 @@ function randomRotation() {
 </script>
 
 <template>
-  <div
-    class="not-prose gap-6 grid lg:mx-[-128px] md:grid-cols-3 sm:grid-cols-2"
-  >
+  <div class="not-prose gap-6 grid lg:mx-[-128px] md:grid-cols-3 sm:grid-cols-2">
     <div
       v-for="(post, index) in block.content.posts"
       :key="index"
@@ -43,10 +41,7 @@ function randomRotation() {
           sizes="(min-width: 768px) 16rem, (min-width: 640px) 50vw, 100vw"
           :alt="`Titelbild für ${post.title}`"
         />
-        <div
-          v-else
-          class="bg-secondary-400 w-full aspect-[3/2] handdrawn-mask"
-        />
+        <div v-else class="bg-secondary-400 w-full aspect-[3/2] handdrawn-mask" />
 
         <div class="mt-4 px-2">
           <NuxtLink
@@ -57,9 +52,7 @@ function randomRotation() {
             {{ post.title }}
           </NuxtLink>
 
-          <p
-            class="text-size-base text-stone-600 leading-tight font-serif mt-2"
-          >
+          <p class="text-size-base text-stone-600 leading-tight font-serif mt-2">
             {{ post.description }}
           </p>
         </div>

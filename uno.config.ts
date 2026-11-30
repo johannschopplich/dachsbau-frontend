@@ -1,10 +1,5 @@
 import type { Theme } from '@unocss/preset-wind4'
-import {
-  defineConfig,
-  presetWind4,
-  toEscapedSelector,
-  transformerDirectives,
-} from 'unocss'
+import { defineConfig, presetWind4, toEscapedSelector, transformerDirectives } from 'unocss'
 
 export default defineConfig<Theme>({
   theme: {
@@ -41,8 +36,7 @@ export default defineConfig<Theme>({
     },
     font: {
       heading: 'Henrietta, ui-sans-serif, system-ui, sans-serif',
-      'heading-condensed':
-        'Henrietta Condensed, ui-sans-serif, system-ui, sans-serif',
+      'heading-condensed': 'Henrietta Condensed, ui-sans-serif, system-ui, sans-serif',
       serif: 'Fraunces, serif',
     },
   },
@@ -112,8 +106,7 @@ ${selector} {
     ],
   ],
   shortcuts: {
-    'title-hero':
-      'text-4xl text-primary-600 font-heading-condensed font-medium md:text-6xl',
+    'title-hero': 'text-4xl text-primary-600 font-heading-condensed font-medium md:text-6xl',
     gutter: 'px-4 sm:px-6 lg:px-8',
   },
   transformers: [transformerDirectives()],

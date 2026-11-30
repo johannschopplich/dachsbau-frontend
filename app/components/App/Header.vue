@@ -14,9 +14,7 @@ const { nav } = toRefs(appState)
 const isRedirecting = ref(false)
 
 const isLocked = useScrollLock(appContainer)
-const navItems = computed(
-  () => site.value.children?.filter((i) => i.isListed) ?? [],
-)
+const navItems = computed(() => site.value.children?.filter((i) => i.isListed) ?? [])
 
 // `page:finish` fires once the page's Suspense boundary has resolved.
 nuxtApp.hook('page:finish', () => {

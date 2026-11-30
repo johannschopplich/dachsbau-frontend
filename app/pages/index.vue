@@ -68,10 +68,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
       >
         <img
           class="animate-bounce-mellow opacity-25 w-[min(75vw,22rem)]"
-          srcset="
-            ~/assets/img/dachsbau-hof-512.png   512w,
-            ~/assets/img/dachsbau-hof-1024.png 1024w
-          "
+          srcset="~/assets/img/dachsbau-hof-512.png 512w, ~/assets/img/dachsbau-hof-1024.png 1024w"
           sizes="
             (min-width: 768px) 22rem,
             75vw
@@ -122,9 +119,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
         class="mx-auto bg-primary-500 h-$height w-2px"
         style="--height: calc(0.25 * var(--content-height))"
       />
-      <p class="text-4xl text-primary-500 font-heading text-center md:text-6xl">
-        Angebote
-      </p>
+      <p class="text-4xl text-primary-500 font-heading text-center md:text-6xl">Angebote</p>
     </div>
 
     <div class="bg-primary-700">
@@ -158,10 +153,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
                 sizes="(min-width: 768px) 32rem, (min-width: 640px) 50vw, 100vw"
                 :alt="`Titelbild für ${item.title}`"
               />
-              <div
-                v-else
-                class="bg-secondary-400 h-full w-full aspect-[3/2] handdrawn-mask"
-              />
+              <div v-else class="bg-secondary-400 h-full w-full aspect-[3/2] handdrawn-mask" />
             </NuxtLink>
 
             <NuxtLink
@@ -179,9 +171,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
                   </span>
                 </div>
 
-                <div
-                  class="text-secondary-200 font-serif md:text-xl md:font-350"
-                >
+                <div class="text-secondary-200 font-serif md:text-xl md:font-350">
                   {{ item.description }}
                 </div>
               </div>
@@ -197,9 +187,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
       >
         <div class="flex gap-3 items-end md:gap-12">
           <div>
-            <h2
-              class="text-4xl text-primary-500 font-heading mb-6 w-min relative md:text-6xl"
-            >
+            <h2 class="text-4xl text-primary-500 font-heading mb-6 w-min relative md:text-6xl">
               <img
                 class="pointer-events-none scale-150 right-0 top-1/2 absolute -translate-y-1/2 -left-2"
                 src="~/assets/img/menu-hover-01.svg"
@@ -208,9 +196,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
               />
               <span>Kontakt</span>
             </h2>
-            <div
-              class="prose text-secondary-900 font-serif md:text-xl md:font-350"
-            >
+            <div class="prose text-secondary-900 font-serif md:text-xl md:font-350">
               <p v-html="page.contact" />
             </div>
           </div>
