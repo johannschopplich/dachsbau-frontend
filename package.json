@@ -25,7 +25,7 @@
     "culori": "^4.0.2",
     "eslint": "^10.14.0",
     "kirby-types": "^1.8.2",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "nuxt-kirby": "^5.0.0",
     "oxfmt": "^0.80.0",
     "typescript": "^6.0.3",
