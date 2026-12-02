@@ -10,26 +10,28 @@ import '~/assets/fonts/HenriettaCondensed.css'
 const appState = useAppState()
 const appContainer = useAppContainer()
 
-useServerHead({
-  htmlAttrs: {
-    class: 'min-w-[320px] bg-primary-700',
-    lang: 'de',
-  },
-  link: [
-    {
-      rel: 'icon',
-      href: '/favicon.png',
-      type: 'image/png',
-      sizes: '32x32',
+if (import.meta.server) {
+  useHead({
+    htmlAttrs: {
+      class: 'min-w-[320px] bg-primary-700',
+      lang: 'de',
     },
-  ],
-  meta: [
-    {
-      name: 'theme-color',
-      content: '#3A455B',
-    },
-  ],
-})
+    link: [
+      {
+        rel: 'icon',
+        href: '/favicon.png',
+        type: 'image/png',
+        sizes: '32x32',
+      },
+    ],
+    meta: [
+      {
+        name: 'theme-color',
+        content: '#3A455B',
+      },
+    ],
+  })
+}
 
 // Force scrolling inside container on mobile when clicking
 // on the (thin) frame border accidentally.
