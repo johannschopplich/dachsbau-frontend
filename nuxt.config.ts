@@ -12,4 +12,9 @@ export default defineNuxtConfig({
   kirby: {
     auth: 'bearer',
   },
+
+  experimental: {
+    early404: false,
+    staticRoutes: true,
+  },
 })
