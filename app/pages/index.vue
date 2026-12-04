@@ -196,9 +196,9 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
               />
               <span>Kontakt</span>
             </h2>
-            <div class="prose text-secondary-900 font-serif md:text-xl md:font-350">
+            <AppRoutedContent class="prose text-secondary-900 font-serif md:text-xl md:font-350">
               <p v-html="page.contact" />
-            </div>
+            </AppRoutedContent>
           </div>
           <div class="flex-shrink-0">
             <img

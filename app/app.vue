@@ -38,9 +38,6 @@ if (import.meta.server) {
 onClickOutside(appContainer, () => {
   appContainer.value?.focus()
 })
-
-const main = useTemplateRef('main')
-useInternalLinks(main)
 </script>
 
 <template>
@@ -62,7 +59,7 @@ useInternalLinks(main)
     <div class="h-full relative">
       <AppHeader />
 
-      <main ref="main" id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1">
         <NuxtPage />
       </main>
 
