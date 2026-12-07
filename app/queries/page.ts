@@ -23,7 +23,7 @@ export const sharedPageQuerySelects = {
   customTitle: true,
   description: true,
   cover: {
-    query: 'page.cover.or(site.cover).toFile?.resize(1200)',
+    query: 'page.cover.or(site.cover).toFile?.thumb("cover")',
     select: ['url'],
   },
 } satisfies KirbyQuerySchema['select']
