@@ -4,7 +4,8 @@
     monospace;
   --un-prose-code-font-size: 0.875em;
 
-  & > :where(*:not(:last-child)):not(:where(.not-prose, .not-prose *)) {
+  /* A `.not-prose` element keeps its spacing in the flow; only its contents opt out. */
+  & > :where(*:not(:last-child)):not(:where(.not-prose *)) {
     margin-bottom: calc(1 * var(--un-prose-space-y, 1rem));
   }
 
@@ -39,6 +40,10 @@
     border-inline-start-width: 0.25rem;
     border-inline-start-color: var(--un-prose-borders, currentcolor);
     padding-inline-start: 1em;
+  }
+
+  & :where(blockquote > p):not(:where(.not-prose, .not-prose *)) {
+    line-height: inherit;
   }
 
   /* 16 (base) > 18 (h4) > 22 (h3) > 28 (h2) > 36 (h1) */
