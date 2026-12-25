@@ -149,12 +149,18 @@ setPage(page)
             </AppRoutedContent>
           </div>
           <div class="flex-shrink-0">
-            <img
-              loading="lazy"
-              class="h-[12rem] -mb-2 md:h-[16rem]"
-              src="~/assets/img/dachsbau-mueffels.png"
-              alt="Meerschweinchen im Dachsbau"
-            />
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcset="~/assets/img/dachsbau-mueffels-still.webp"
+              />
+              <img
+                loading="lazy"
+                class="h-[12rem] -mb-2 md:h-[16rem]"
+                src="~/assets/img/dachsbau-mueffels.webp"
+                alt="Meerschweinchen im Dachsbau"
+              />
+            </picture>
           </div>
         </div>
       </div>
