@@ -45,6 +45,7 @@ if (import.meta.server) {
 
 <template>
   <NuxtLoadingIndicator color="#5A6B8D" />
+  <NuxtRouteAnnouncer />
 
   <a
     href="#main-content"
