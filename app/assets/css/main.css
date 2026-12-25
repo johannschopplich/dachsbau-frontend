@@ -13,10 +13,12 @@
   }
 }
 
-html,
-body,
-#__nuxt {
-  height: 100%;
+html {
+  scroll-padding-block: var(--frame-width);
+}
+
+body {
+  padding: var(--frame-width);
 }
 
 a {

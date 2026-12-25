@@ -8,7 +8,6 @@ import '~/assets/fonts/Henrietta.css'
 import '~/assets/fonts/HenriettaCondensed.css'
 
 const appState = useAppState()
-const appContainer = useAppContainer()
 
 if (import.meta.server) {
   useHead({
@@ -32,44 +31,39 @@ if (import.meta.server) {
     ],
   })
 }
-
-// Force scrolling inside container on mobile when clicking
-// on the (thin) frame border accidentally.
-onClickOutside(appContainer, () => {
-  appContainer.value?.focus()
-})
 </script>
 
 <template>
-  <div
-    id="scroll-container"
-    ref="appContainer"
-    class="rounded-3xl bg-secondary-200 min-w-[320px] inset-[var(--frame-width)] fixed overflow-x-hidden overflow-y-scroll focus:outline-none"
-    tabindex="-1"
+  <NuxtLoadingIndicator color="#5A6B8D" />
+
+  <a
+    href="#main-content"
+    class="sr-only focus:text-xl focus:text-primary-700 focus:font-heading-condensed focus:left-6 focus:top-6 focus:fixed focus:z-50 focus:not-sr-only focus:text-underline"
   >
-    <NuxtLoadingIndicator color="#5A6B8D" />
+    Zum Inhalt springen
+  </a>
 
-    <a
-      href="#main-content"
-      class="sr-only focus:text-xl focus:text-primary-700 focus:font-heading-condensed focus:left-6 focus:top-6 focus:fixed focus:z-50 focus:not-sr-only focus:text-underline"
-    >
-      Zum Inhalt springen
-    </a>
+  <!-- The fixed layer keeps the page color in the frame when iOS bounces past the end. -->
+  <div
+    class="bg-secondary-200 min-h-[var(--content-height)] relative overflow-x-clip before:bg-secondary-200 before:content-[''] before:inset-[var(--frame-width)] before:fixed before:-z-1"
+  >
+    <AppHeader />
 
-    <div class="h-full relative">
-      <AppHeader />
+    <main id="main-content" tabindex="-1">
+      <NuxtPage />
+    </main>
 
-      <main id="main-content" tabindex="-1">
-        <NuxtPage />
-      </main>
-
-      <AppFooter />
-    </div>
+    <AppFooter />
   </div>
+
+  <!-- iOS Safari fills the area behind its bars with the background color of a fixed element at the edge. -->
+  <div
+    class="rounded-3xl pointer-events-none shadow-[0_0_0_3rem_var(--colors-primary-700)] inset-[var(--frame-width)] fixed z-30 after:bg-primary-700 before:bg-primary-700 after:h-[calc(var(--frame-width)+3rem)] before:h-[calc(var(--frame-width)+3rem)] after:content-[''] before:content-[''] after:inset-x-0 before:inset-x-0 after:fixed before:fixed after:-bottom-12 before:-top-12"
+  />
 
   <div v-show="!appState.nav.isOpen" class="pointer-events-none">
     <img
-      class="w-[min(10rem,30vw)] bottom-0 right-0 fixed md:bottom-1 md:right-1"
+      class="w-[min(10rem,30vw)] bottom-0 right-0 fixed z-30 md:bottom-1 md:right-1"
       src="~/assets/img/dachs-im-rahmen-320.png"
       alt=""
     />

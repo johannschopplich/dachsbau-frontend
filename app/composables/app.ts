@@ -3,7 +3,3 @@ export function useAppState() {
     nav: { isOpen: false },
   }))
 }
-
-export function useAppContainer() {
-  return useState<HTMLElement | undefined>('app.container')
-}

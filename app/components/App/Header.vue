@@ -8,12 +8,10 @@ const nuxtApp = useNuxtApp()
 const route = useRoute()
 const site = useSite()
 
-const appContainer = useAppContainer()
 const appState = useAppState()
 const { nav } = toRefs(appState)
 const isRedirecting = ref(false)
 
-const isLocked = useScrollLock(appContainer)
 const navItems = computed(() => site.value.children?.filter((i) => i.isListed) ?? [])
 
 // `page:finish` fires once the page's Suspense boundary has resolved.
@@ -24,13 +22,11 @@ nuxtApp.hook('page:finish', () => {
 useEventListener('keydown', (event: KeyboardEvent) => {
   if (event.key === 'Escape' && nav.value.isOpen) {
     nav.value.isOpen = false
-    isLocked.value = false
   }
 })
 
 function toggleMenu() {
-  appContainer.value?.scrollTo({ top: 0 })
-  isLocked.value = !isLocked.value
+  window.scrollTo({ top: 0 })
   nav.value.isOpen = !nav.value.isOpen
 }
 
@@ -39,14 +35,12 @@ async function close(path: string) {
 
   if (path === route.path) {
     nav.value.isOpen = false
-    isLocked.value = false
     return
   }
 
   isRedirecting.value = true
   await until(isRedirecting).toBe(false)
   nav.value.isOpen = false
-  isLocked.value = false
 }
 </script>
 
@@ -100,7 +94,7 @@ async function close(path: string) {
   <nav
     id="main-navigation"
     aria-label="Hauptnavigation"
-    class="navigation px-6 bg-primary-600 flex items-center inset-x-0 top-0 justify-center absolute z-10 md:rounded-none md:bg-transparent md:left-initial md:top-6"
+    class="navigation px-6 bg-primary-600 flex items-center justify-center z-10 md:bg-transparent md:right-0 md:top-6 md:absolute"
     :class="[nav.isOpen && 'is-open']"
   >
     <ul class="flex flex-col gap-4 md:flex-row">
@@ -132,9 +126,15 @@ async function close(path: string) {
 
 <style scoped>
 @media (max-width: 767.98px) {
+  :global(html:has(.navigation.is-open)) {
+    overflow: hidden;
+  }
+
   .navigation {
     --timing-fn: cubic-bezier(0.4, 0, 0.2, 1);
-    height: 100%;
+    position: fixed;
+    inset: var(--frame-width) var(--frame-width) auto;
+    height: calc(100% - 2 * var(--frame-width));
     box-shadow: 0 0 5rem 5rem rgba(0, 0, 0, 0.5);
   }
 
