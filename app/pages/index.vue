@@ -19,32 +19,7 @@ setPage(page)
 const isTouchscreen = import.meta.client
   ? matchMedia('(hover: none), (pointer: coarse)').matches
   : false
-const appContainer = useAppContainer()
 const animationStack = reactive(new Map<number, boolean>())
-
-onMounted(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-  const { height } = useWindowSize()
-  const { pause, resume } = useRafFn(setScreenRatioVar, { immediate: false })
-  const { y } = useScroll(appContainer, {
-    onScroll() {
-      resume()
-    },
-    onStop() {
-      pause()
-    },
-  })
-
-  setScreenRatioVar()
-
-  function setScreenRatioVar() {
-    document.documentElement.style.setProperty(
-      '--screen-ratio',
-      y.value < height.value ? `${y.value / height.value}` : '1',
-    )
-  }
-})
 
 /** Delays navigation on touch devices to let animations complete. */
 async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
@@ -62,7 +37,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
 
     <div class="h-[var(--content-height)] w-full relative">
       <div
-        class="flex pointer-events-none translate-y-$translate items-center inset-x-0 top-1/6 justify-center absolute md:top-1/10"
+        class="scroll-driven flex pointer-events-none translate-y-$translate items-center inset-x-0 top-1/6 justify-center absolute md:top-1/10"
         style="--translate: calc(100% * var(--screen-ratio))"
         aria-hidden="true"
       >
@@ -92,7 +67,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
     </div>
 
     <div
-      class="animated-bg-container h-$height w-full"
+      class="scroll-driven animated-bg-container h-$height w-full"
       style="--height: calc(var(--h) * var(--content-height))"
       aria-hidden="true"
     >
@@ -102,7 +77,7 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
       >
         <img
           v-if="page.heroImage"
-          class="h-$height w-full object-cover object-bottom"
+          class="arch-image h-$height w-full object-cover object-bottom"
           style="--height: calc(200% - (100% * var(--screen-ratio)))"
           :srcset="page.heroImage.srcset"
           sizes="
@@ -214,9 +189,45 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
   </div>
 </template>
 
+<style>
+@property --screen-ratio {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+</style>
+
 <style scoped>
-.animate-bounce-mellow {
-  animation: bounce-mellow 4s infinite;
+/* Without the scroll animation, the arch keeps its size and shows the whole picture. */
+.arch-image {
+  --screen-ratio: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-driven {
+      animation: scroll-first-screen linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+
+    .arch-image {
+      --screen-ratio: inherit;
+    }
+  }
+
+  .animate-bounce-mellow {
+    animation: bounce-mellow 4s infinite;
+  }
+}
+
+@keyframes scroll-first-screen {
+  from {
+    --screen-ratio: 0;
+  }
+  to {
+    --screen-ratio: 1;
+  }
 }
 
 @keyframes bounce-mellow {
