@@ -58,11 +58,7 @@ async function close(path: string) {
       :inert="nav.isOpen"
       class="group text-size-xl text-primary-700 leading-none font-heading-condensed flex gap-2 z-10 md:text-size-2xl md:leading-tight"
     >
-      <img
-        class="mt-[-0.125em] h-[1em]"
-        src="~/assets/img/dachsbau-logo-64.png"
-        alt="Dachsbau Tautenhain Logo"
-      />
+      <img class="mt-[-0.125em] h-[1em]" src="~/assets/img/dachsbau-logo-64.png" alt="" />
 
       <div class="relative">
         <img
@@ -83,7 +79,6 @@ async function close(path: string) {
       :class="[nav.isOpen ? 'text-white' : 'text-primary-700']"
       :aria-expanded="nav.isOpen"
       aria-controls="main-navigation"
-      :aria-label="nav.isOpen ? 'Menu schließen' : 'Menu öffnen'"
       @click="toggleMenu()"
     >
       <img

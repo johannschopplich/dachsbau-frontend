@@ -79,7 +79,7 @@ setPage(page)
         class="mx-auto bg-primary-500 h-$height w-2px"
         style="--height: calc(0.25 * var(--content-height))"
       />
-      <p class="text-4xl text-primary-500 font-heading text-center md:text-6xl">Angebote</p>
+      <h2 class="text-4xl text-primary-500 font-heading text-center md:text-6xl">Angebote</h2>
     </div>
 
     <div class="bg-primary-700">
@@ -109,7 +109,7 @@ setPage(page)
               <span class="inset-0 absolute z-10" />
 
               <div>
-                <div class="inline-block relative">
+                <h3 class="inline-block relative">
                   <HomeAnimatedDash />
 
                   <span
@@ -117,7 +117,7 @@ setPage(page)
                   >
                     {{ item.title }}
                   </span>
-                </div>
+                </h3>
 
                 <div class="text-secondary-200 font-serif md:text-xl md:font-350">
                   {{ item.description }}
