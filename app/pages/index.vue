@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { KirbyHomeData } from '~/queries'
-import { promiseTimeout } from '@vueuse/core'
 import { homeQuery } from '~/queries'
 
 const { data } = await useKqlPage<KirbyHomeData>(homeQuery)
@@ -15,20 +14,6 @@ if (!page) {
 }
 
 setPage(page)
-
-const isTouchscreen = import.meta.client
-  ? matchMedia('(hover: none), (pointer: coarse)').matches
-  : false
-const animationStack = reactive(new Map<number, boolean>())
-
-/** Delays navigation on touch devices to let animations complete. */
-async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
-  if (isTouchscreen) {
-    await promiseTimeout(500)
-  }
-
-  await navigateTo(...args)
-}
 </script>
 
 <template>
@@ -104,22 +89,8 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
             v-for="(item, index) in page.children"
             :key="index"
             class="group flex flex-col gap-4 relative sm:flex-row sm:gap-12"
-            @mouseenter="animationStack.set(index, true)"
-            @mouseleave="animationStack.set(index, false)"
           >
-            <!-- Hijack the click event to prevent the animation from
-            being interrupted on mobile devices. -->
-            <div
-              class="cursor-pointer inset-0 absolute z-10"
-              @click="delayedNavigateTo(`/${item.uri}`)"
-            />
-
-            <NuxtLink
-              :to="`/${item.uri}`"
-              class="overflow-hidden sm:w-1/2"
-              :class="[index % 2 === 1 && 'sm:order-2']"
-              :aria-label="item.title"
-            >
+            <div class="overflow-hidden sm:w-1/2" :class="[index % 2 === 1 && 'sm:order-2']">
               <AppImage
                 v-if="item.cover"
                 loading="lazy"
@@ -129,15 +100,17 @@ async function delayedNavigateTo(...args: Parameters<typeof navigateTo>) {
                 :alt="`Titelbild für ${item.title}`"
               />
               <div v-else class="bg-secondary-400 h-full w-full aspect-[3/2] handdrawn-mask" />
-            </NuxtLink>
+            </div>
 
             <NuxtLink
               :to="`/${item.uri}`"
               class="px-4 flex justify-center sm:px-0 sm:w-1/2 sm:items-center"
             >
+              <span class="inset-0 absolute z-10" />
+
               <div>
                 <div class="inline-block relative">
-                  <HomeAnimatedDash :is-active="animationStack.get(index)" />
+                  <HomeAnimatedDash />
 
                   <span
                     class="text-2xl text-secondary-200 font-heading-condensed relative md:text-4xl"
