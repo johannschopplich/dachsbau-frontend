@@ -168,16 +168,14 @@ setPage(page)
   </div>
 </template>
 
-<style>
+<style scoped>
 @property --screen-ratio {
   syntax: '<number>';
   inherits: true;
   initial-value: 0;
 }
-</style>
 
-<style scoped>
-/* Without the scroll animation, the arch keeps its size and shows the whole picture. */
+/* Without the scroll animation, only the image takes its end state. */
 .arch-image {
   --screen-ratio: 1;
 }

@@ -25,7 +25,6 @@ useEventListener('keydown', (event: KeyboardEvent) => {
   }
 })
 
-// From this width on the menu is no longer a panel over the page.
 whenever(useMediaQuery('(min-width: 768px)'), () => {
   nav.value.isOpen = false
 })
