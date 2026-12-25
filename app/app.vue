@@ -38,6 +38,7 @@ if (import.meta.server) {
 
   <a
     href="#main-content"
+    :inert="appState.nav.isOpen"
     class="sr-only focus:text-xl focus:text-primary-700 focus:font-heading-condensed focus:left-6 focus:top-6 focus:fixed focus:z-50 focus:not-sr-only focus:text-underline"
   >
     Zum Inhalt springen
@@ -49,11 +50,11 @@ if (import.meta.server) {
   >
     <AppHeader />
 
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" tabindex="-1" :inert="appState.nav.isOpen">
       <NuxtPage />
     </main>
 
-    <AppFooter />
+    <AppFooter :inert="appState.nav.isOpen" />
   </div>
 
   <!-- iOS Safari fills the area behind its bars with the background color of a fixed element at the edge. -->

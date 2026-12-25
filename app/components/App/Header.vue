@@ -25,6 +25,11 @@ useEventListener('keydown', (event: KeyboardEvent) => {
   }
 })
 
+// From this width on the menu is no longer a panel over the page.
+whenever(useMediaQuery('(min-width: 768px)'), () => {
+  nav.value.isOpen = false
+})
+
 function toggleMenu() {
   window.scrollTo({ top: 0 })
   nav.value.isOpen = !nav.value.isOpen
@@ -50,6 +55,7 @@ async function close(path: string) {
   >
     <NuxtLink
       to="/"
+      :inert="nav.isOpen"
       class="group text-size-xl text-primary-700 leading-none font-heading-condensed flex gap-2 z-10 md:text-size-2xl md:leading-tight"
     >
       <img
