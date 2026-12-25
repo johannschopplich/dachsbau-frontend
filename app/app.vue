@@ -57,7 +57,7 @@ if (import.meta.server) {
 
   <!-- The fixed layer keeps the page color in the frame when iOS bounces past the end. -->
   <div
-    class="bg-secondary-200 min-h-[var(--content-height)] relative overflow-x-clip before:bg-secondary-200 before:content-[''] before:inset-[var(--frame-width)] before:fixed before:-z-1"
+    class="m-[var(--frame-width)] bg-secondary-200 min-h-[var(--content-height)] relative overflow-x-clip print:m-0 before:bg-secondary-200 before:content-[''] before:inset-[var(--frame-width)] before:fixed print:before:inset-0 before:-z-1"
   >
     <AppHeader />
 
@@ -70,10 +70,10 @@ if (import.meta.server) {
 
   <!-- iOS Safari fills the area behind its bars with the background color of a fixed element at the edge. -->
   <div
-    class="rounded-3xl pointer-events-none shadow-[0_0_0_3rem_var(--colors-primary-700)] inset-[var(--frame-width)] fixed z-30 after:bg-primary-700 before:bg-primary-700 after:h-[calc(var(--frame-width)+3rem)] before:h-[calc(var(--frame-width)+3rem)] after:content-[''] before:content-[''] after:inset-x-0 before:inset-x-0 after:fixed before:fixed after:-bottom-12 before:-top-12"
+    class="rounded-3xl pointer-events-none shadow-[0_0_0_3rem_var(--colors-primary-700)] inset-[var(--frame-width)] fixed z-30 after:bg-primary-700 before:bg-primary-700 after:h-[calc(var(--frame-width)+3rem)] before:h-[calc(var(--frame-width)+3rem)] print:hidden after:content-[''] before:content-[''] after:inset-x-0 before:inset-x-0 after:fixed before:fixed after:-bottom-12 before:-top-12"
   />
 
-  <div v-show="!appState.nav.isOpen" class="pointer-events-none">
+  <div v-show="!appState.nav.isOpen" class="pointer-events-none print:hidden">
     <img
       class="w-[min(10rem,30vw)] bottom-0 right-0 fixed z-30 md:bottom-1 md:right-1"
       src="~/assets/img/dachs-im-rahmen-320.png"

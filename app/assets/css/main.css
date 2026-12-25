@@ -17,10 +17,6 @@ html {
   scroll-padding-block: var(--frame-width);
 }
 
-body {
-  padding: var(--frame-width);
-}
-
 a {
   text-decoration-line: none;
 }
