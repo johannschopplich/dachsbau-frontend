@@ -17,14 +17,11 @@ const props = defineProps<{
   >
 }>()
 
-const figure = useTemplateRef('figure')
-const { width } = useElementSize(figure)
-
 const image = computed<Partial<ResolvedKirbyImage>>(() => props.block.content.image?.[0] ?? {})
 </script>
 
 <template>
-  <figure ref="figure" :class="[block.content.size]">
+  <figure :class="[block.content.size]">
     <AppImage
       loading="lazy"
       class="handdrawn-mask"
@@ -32,7 +29,7 @@ const image = computed<Partial<ResolvedKirbyImage>>(() => props.block.content.im
       :srcset="image.srcset"
       :width="image.width"
       :height="image.height"
-      :sizes="`${width}px`"
+      sizes="auto, (min-width: 768px) 48rem, 100vw"
       :alt="block.content.alt || image.alt || ''"
     />
 
