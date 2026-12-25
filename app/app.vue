@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import henriettaUrl from '~/assets/fonts/VCHenrietta-Regular.woff2?url'
+import henriettaCondensedUrl from '~/assets/fonts/VCHenriettaCondensed-Regular.woff2?url'
+
 import '~/assets/css/main.css'
 import '~/assets/css/prose.css'
 import '~/assets/css/prose-overrides.css'
@@ -22,6 +25,13 @@ if (import.meta.server) {
         type: 'image/png',
         sizes: '32x32',
       },
+      ...[henriettaUrl, henriettaCondensedUrl].map((href) => ({
+        rel: 'preload' as const,
+        href,
+        as: 'font' as const,
+        type: 'font/woff2' as const,
+        crossorigin: 'anonymous' as const,
+      })),
     ],
     meta: [
       {
